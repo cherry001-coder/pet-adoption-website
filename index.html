@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawsHome - Pet Adoption</title>
+  <meta name="description" content="Find your perfect furry friend and give a pet a loving forever home." />
+
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Font for nice text -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar">
+    <!-- Website logo / name -->
+    <div class="logo">🐾 PawsHome</div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#pets">Adopt</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger menu button for mobile (toggled by JS) -->
+    <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <!-- Mobile dropdown menu (hidden by default) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#pets" onclick="toggleMenu()">Adopt</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <!-- Background image is set in CSS -->
+    <div class="hero-overlay">
+      <h1>Give a Pet a Forever Home</h1>
+      <p>Thousands of loving animals are waiting for you. Adopt, don't shop.</p>
+      <!-- Button scrolls down to pets section -->
+      <a href="#pets" class="btn-main">Meet Our Pets</a>
+    </div>
+  </section>
+
+
+  <!-- ===== STATS BAR ===== -->
+  <section class="stats-bar">
+    <div class="stat">
+      <span class="stat-number" id="adoptedCount">0</span>
+      <span class="stat-label">Pets Adopted</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="happyCount">0</span>
+      <span class="stat-label">Happy Families</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" id="rescuedCount">0</span>
+      <span class="stat-label">Pets Rescued</span>
+    </div>
+  </section>
+
+
+  <!-- ===== PET CARDS SECTION ===== -->
+  <section class="pets-section" id="pets">
+    <h2>Pets Available for Adoption</h2>
+    <p class="section-subtitle">Each one deserves a warm home and your love</p>
+
+    <!-- Filter buttons to sort pets by type -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterPets('all')">All</button>
+      <button class="filter-btn" onclick="filterPets('dog')">Dogs</button>
+      <button class="filter-btn" onclick="filterPets('cat')">Cats</button>
+      <button class="filter-btn" onclick="filterPets('rabbit')">Rabbits</button>
+      <!-- Hamster filter button -->
+      <button class="filter-btn" onclick="filterPets('hamster')">Hamsters</button>
+      <!-- Parrot filter button -->
+      <button class="filter-btn" onclick="filterPets('parrot')">Parrots</button>
+    </div>
+
+    <!-- Pet cards grid -->
+    <div class="pets-grid" id="petsGrid">
+
+      <!-- Dog card - Golden Retriever -->
+      <div class="pet-card" data-type="dog">
+        <img src="dog.jpg" alt="Golden Retriever Buddy" />
+        <div class="card-info">
+          <h3>Buddy</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 2 Years</p>
+          <p class="card-breed">Breed: Golden Retriever</p>
+          <p>Dog &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Friendly and playful golden retriever who loves to cuddle and play fetch.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Buddy')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Cat card - Orange Tabby -->
+      <div class="pet-card" data-type="cat">
+        <img src="cat.jpg" alt="Orange Tabby Luna" />
+        <div class="card-info">
+          <h3>Luna</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 1 Year</p>
+          <p class="card-breed">Breed: Orange Tabby</p>
+          <p>Cat &nbsp;|&nbsp; Female</p>
+          <p class="card-desc">Sweet and calm kitten, great with kids and other pets.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Luna')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Rabbit card - White Holland Lop -->
+      <div class="pet-card" data-type="rabbit">
+        <img src="rabbit.jpg" alt="White Rabbit Snowy" />
+        <div class="card-info">
+          <h3>Snowy</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 6 Months</p>
+          <p class="card-breed">Breed: Holland Lop</p>
+          <p>Rabbit &nbsp;|&nbsp; Female</p>
+          <p class="card-desc">Fluffy white rabbit who loves fresh carrots and gentle head rubs.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Snowy')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Dog card - Beagle (unique image, not same as Buddy) -->
+      <div class="pet-card" data-type="dog">
+        <img src="beagle.jpg" alt="Beagle Max" />
+        <div class="card-info">
+          <h3>Max</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 3 Years</p>
+          <p class="card-breed">Breed: Beagle</p>
+          <p>Dog &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Energetic and loyal beagle. Loves morning walks, sniffing trails, and fetch!</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Max')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Cat card - Tuxedo (unique image, not same as Luna) -->
+      <div class="pet-card" data-type="cat">
+        <img src="tuxedo.jpg" alt="Tuxedo Cat Mochi" />
+        <div class="card-info">
+          <h3>Mochi</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 2 Years</p>
+          <p class="card-breed">Breed: Tuxedo Cat</p>
+          <p>Cat &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Loves sunny spots and purring quietly beside you on the couch all day.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Mochi')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Rabbit card - Grey Lop (unique image, not same as Snowy) -->
+      <div class="pet-card" data-type="rabbit">
+        <img src="greyrabbit.jpg" alt="Grey Lop Rabbit Coco" />
+        <div class="card-info">
+          <h3>Coco</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 1 Year</p>
+          <p class="card-breed">Breed: Grey Lop</p>
+          <p>Rabbit &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Curious grey lop rabbit who loves to explore and hop around all day joyfully.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Coco')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- ===== NEW UNIQUE ANIMAL CARDS ===== -->
+
+      <!-- Husky dog card -->
+      <div class="pet-card" data-type="dog">
+        <img src="husky.jpg" alt="Siberian Husky Nova" />
+        <div class="card-info">
+          <h3>Nova</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 8 Months</p>
+          <p class="card-breed">Breed: Siberian Husky</p>
+          <p>Dog &nbsp;|&nbsp; Female</p>
+          <p class="card-desc">Energetic husky with striking blue eyes. Loves snow, play time, and outdoor adventures.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Nova')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Persian cat card -->
+      <div class="pet-card" data-type="cat">
+        <img src="persian.jpg" alt="Persian Cat Duchess" />
+        <div class="card-info">
+          <h3>Duchess</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 3 Years</p>
+          <p class="card-breed">Breed: Persian</p>
+          <p>Cat &nbsp;|&nbsp; Female</p>
+          <p class="card-desc">Elegant and calm grey Persian who enjoys quiet cuddles and sitting by the window.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Duchess')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Brown rabbit card -->
+      <div class="pet-card" data-type="rabbit">
+        <img src="brownie.jpg" alt="Brown Rabbit Brownie" />
+        <div class="card-info">
+          <h3>Brownie</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 4 Months</p>
+          <p class="card-breed">Breed: Netherland Dwarf</p>
+          <p>Rabbit &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Tiny and super soft brown dwarf rabbit who loves exploring and gentle head rubs.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Brownie')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Hamster card -->
+      <div class="pet-card" data-type="hamster">
+        <img src="hamster.jpg" alt="Syrian Hamster Nugget" />
+        <div class="card-info">
+          <h3>Nugget</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 3 Months</p>
+          <p class="card-breed">Breed: Syrian Hamster</p>
+          <p>Hamster &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Chubby-cheeked golden hamster who loves sunflower seeds, running on his wheel, and being hand-fed.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Nugget')">Adopt Me</button>
+        </div>
+      </div>
+
+      <!-- Parrot card - brand new animal type -->
+      <div class="pet-card" data-type="parrot">
+        <img src="parrot.jpg" alt="Green Parrot Kiwi" />
+        <div class="card-info">
+          <h3>Kiwi</h3>
+          <!-- Age shown right below the name -->
+          <p class="card-age">Age: 1 Year</p>
+          <p class="card-breed">Breed: Green Conure</p>
+          <p>Parrot &nbsp;|&nbsp; Male</p>
+          <p class="card-desc">Playful and talkative green conure who loves to whistle, perch on shoulders, and learn new words.</p>
+          <button class="btn-adopt" onclick="showAdoptForm('Kiwi')">Adopt Me</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section" id="about">
+    <div class="about-text">
+      <h2>Why Adopt from Us?</h2>
+      <p>We rescue animals in need and find them loving, permanent homes. Every pet you see here has been vaccinated, health-checked, and is ready to join your family.</p>
+      <ul>
+        <li>All pets vaccinated</li>
+        <li>Health checked by a vet</li>
+        <li>Post-adoption support</li>
+        <li>100% free adoption</li>
+      </ul>
+    </div>
+    <div class="about-image">
+      <img src="hero.jpg" alt="Happy pets at PawsHome" />
+    </div>
+  </section>
+
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section" id="contact">
+    <h2>Get in Touch</h2>
+    <p class="section-subtitle">We would love to help you find your perfect pet!</p>
+
+    <!-- Simple contact form -->
+    <form class="contact-form" onsubmit="sendMessage(event)">
+      <input type="text" id="userName" placeholder="Your Name" required />
+      <input type="email" id="userEmail" placeholder="Your Email" required />
+      <textarea id="userMessage" placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit" class="btn-main">Send Message</button>
+    </form>
+
+    <!-- Success message shown after form submit -->
+    <p class="success-msg" id="successMsg"></p>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>PawsHome &copy; 2024 &mdash; Every pet deserves love.</p>
+    <p>Inspired by <a href="https://peepalfarm.org" target="_blank">Peepal Farm</a></p>
+  </footer>
+
+
+  <!-- ===== ADOPTION POPUP MODAL ===== -->
+  <!-- This popup appears when you click "Adopt Me" -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">X</button>
+      <h3 id="modalTitle">Adopt a Pet</h3>
+      <p id="modalText">Fill in your details below and we will contact you shortly!</p>
+      <input type="text" placeholder="Your Full Name" id="adoptName" />
+      <input type="email" placeholder="Your Email" id="adoptEmail" />
+      <input type="tel" placeholder="Your Phone Number" id="adoptPhone" />
+      <button class="btn-main" onclick="submitAdoption()">Submit Request</button>
+    </div>
+  </div>
+
+
+  <!-- Link to our JavaScript file (at end of body so page loads first) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
